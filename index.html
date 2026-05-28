@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FriendFinder — Пошук друзів</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- AUTH SCREEN -->
+  <div class="auth-overlay" id="authOverlay">
+    <div class="auth-box">
+      <div class="auth-logo">FF</div>
+      <h1 class="auth-title">FriendFinder</h1>
+      <p class="auth-subtitle">Знайди своїх друзів у мережі</p>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="loginTab" type="button">Вхід</button>
+        <button class="auth-tab" id="registerTab" type="button">Реєстрація</button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <div class="auth-form" id="loginForm">
+        <div class="field-group">
+          <label class="field-label">Ім'я користувача</label>
+          <input class="field-input" type="text" id="loginUsername" placeholder="your_name" autocomplete="username" />
+        </div>
+        <div class="field-group">
+          <label class="field-label">Пароль</label>
+          <input class="field-input" type="password" id="loginPassword" placeholder="••••••••" autocomplete="current-password" />
+        </div>
+        <div class="auth-error" id="loginError"></div>
+        <button class="auth-btn" id="loginBtn" type="button">Увійти</button>
+      </div>
+
+      <!-- REGISTER FORM -->
+      <div class="auth-form hidden" id="registerForm">
+        <div class="field-group">
+          <label class="field-label">Ім'я</label>
+          <input class="field-input" type="text" id="regName" placeholder="Ваше ім'я" />
+        </div>
+        <div class="field-group">
+          <label class="field-label">Ім'я користувача</label>
+          <input class="field-input" type="text" id="regUsername" placeholder="your_name" />
+        </div>
+        <div class="field-group">
+          <label class="field-label">Пароль</label>
+          <input class="field-input" type="password" id="regPassword" placeholder="••••••••" />
+        </div>
+        <div class="auth-error" id="registerError"></div>
+        <button class="auth-btn" id="registerBtn" type="button">Зареєструватися</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN APP -->
+  <div class="app hidden" id="app">
+
+    <!-- HEADER -->
+    <header class="header">
+      <div class="header-left">
+        <div class="logo">FF</div>
+        <span class="header-title">FriendFinder</span>
+      </div>
+      <div class="header-center">
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input class="search-input" type="search" id="searchInput" placeholder="Пошук за іменем, email, містом..." />
+          <button class="search-clear hidden" id="searchClear" type="button">✕</button>
+        </div>
+      </div>
+      <div class="header-right">
+        <span class="user-greeting" id="userGreeting"></span>
+        <button class="logout-btn" id="logoutBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Вихід
+        </button>
+      </div>
+    </header>
+
+    <!-- LAYOUT -->
+    <div class="layout">
+
+      <!-- SIDEBAR -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-section">
+          <h3 class="sidebar-heading">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+            Фільтри
+          </h3>
+
+          <div class="filter-block">
+            <label class="filter-label">Стать</label>
+            <div class="radio-group">
+              <label class="radio-item">
+                <input type="radio" name="gender" value="" checked /> Всі
+              </label>
+              <label class="radio-item">
+                <input type="radio" name="gender" value="male" /> Чоловіки
+              </label>
+              <label class="radio-item">
+                <input type="radio" name="gender" value="female" /> Жінки
+              </label>
+            </div>
+          </div>
+
+          <div class="filter-block">
+            <label class="filter-label">Вік (від — до)</label>
+            <div class="range-row">
+              <input class="range-input" type="number" id="ageMin" placeholder="18" min="0" max="99" />
+              <span class="range-dash">—</span>
+              <input class="range-input" type="number" id="ageMax" placeholder="99" min="0" max="99" />
+            </div>
+          </div>
+
+          <div class="filter-block">
+            <label class="filter-label">Рік народження</label>
+            <input class="field-input small" type="number" id="birthYear" placeholder="1990" min="1920" max="2010" />
+          </div>
+
+          <div class="filter-block">
+            <label class="filter-label">Місто / Країна</label>
+            <input class="field-input small" type="text" id="locationFilter" placeholder="Paris, Ukraine..." />
+          </div>
+
+          <div class="filter-block">
+            <label class="filter-label">Email містить</label>
+            <input class="field-input small" type="text" id="emailFilter" placeholder="@gmail.com" />
+          </div>
+
+          <button class="reset-btn" id="resetFilters" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.55"/></svg>
+            Скинути фільтри
+          </button>
+        </div>
+
+        <div class="sidebar-section">
+          <h3 class="sidebar-heading">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+            Сортування
+          </h3>
+          <div class="sort-group">
+            <button class="sort-btn active" data-sort="name-asc" type="button">Ім'я А→Я</button>
+            <button class="sort-btn" data-sort="name-desc" type="button">Ім'я Я→А</button>
+            <button class="sort-btn" data-sort="age-asc" type="button">Вік ↑</button>
+            <button class="sort-btn" data-sort="age-desc" type="button">Вік ↓</button>
+            <button class="sort-btn" data-sort="reg-asc" type="button">Реєстрація ↑</button>
+            <button class="sort-btn" data-sort="reg-desc" type="button">Реєстрація ↓</button>
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <h3 class="sidebar-heading">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            Обрані
+          </h3>
+          <p class="favorites-count" id="favoritesCount">0 друзів збережено</p>
+          <button class="sort-btn" id="showFavoritesBtn" type="button">Показати обраних</button>
+          <button class="sort-btn" id="showAllBtn" type="button" style="display:none">Показати всіх</button>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <main class="main">
+
+        <!-- STATS BAR -->
+        <div class="stats-bar">
+          <div class="stats-info">
+            <span id="totalCount">0</span> користувачів знайдено
+          </div>
+          <div class="view-toggle">
+            <button class="view-btn active" id="gridView" type="button" title="Сітка">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            </button>
+            <button class="view-btn" id="listView" type="button" title="Список">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- ERROR -->
+        <div class="error-banner hidden" id="errorBanner">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <span id="errorText"></span>
+          <button class="retry-btn" id="retryBtn" type="button">Спробувати знову</button>
+        </div>
+
+        <!-- LOADER -->
+        <div class="loader" id="loader">
+          <div class="spinner"></div>
+          <p>Завантаження користувачів...</p>
+        </div>
+
+        <!-- CARDS GRID -->
+        <div class="cards-grid" id="cardsGrid"></div>
+
+        <!-- PAGINATION -->
+        <div class="pagination-wrap" id="paginationWrap">
+          <div class="pagination" id="pagination"></div>
+        </div>
+
+        <!-- SCROLL SENTINEL -->
+        <div id="scrollSentinel" style="height:1px;"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- MOBILE FILTER TOGGLE -->
+  <button class="mobile-filter-toggle" id="mobileFilterToggle" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+  </button>
+
+  <script src="js/auth.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/filters.js"></script>
+  <script src="js/url.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
